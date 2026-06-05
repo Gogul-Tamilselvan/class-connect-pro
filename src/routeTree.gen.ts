@@ -10,11 +10,17 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthStudentRegisterRouteImport } from './routes/auth/student-register'
 import { Route as AuthStudentLoginRouteImport } from './routes/auth/student-login'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthStudentRegisterRoute = AuthStudentRegisterRouteImport.update({
+  id: '/auth/student-register',
+  path: '/auth/student-register',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthStudentLoginRoute = AuthStudentLoginRouteImport.update({
@@ -26,27 +32,31 @@ const AuthStudentLoginRoute = AuthStudentLoginRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth/student-login': typeof AuthStudentLoginRoute
+  '/auth/student-register': typeof AuthStudentRegisterRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth/student-login': typeof AuthStudentLoginRoute
+  '/auth/student-register': typeof AuthStudentRegisterRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/auth/student-login': typeof AuthStudentLoginRoute
+  '/auth/student-register': typeof AuthStudentRegisterRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/auth/student-login'
+  fullPaths: '/' | '/auth/student-login' | '/auth/student-register'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/auth/student-login'
-  id: '__root__' | '/' | '/auth/student-login'
+  to: '/' | '/auth/student-login' | '/auth/student-register'
+  id: '__root__' | '/' | '/auth/student-login' | '/auth/student-register'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthStudentLoginRoute: typeof AuthStudentLoginRoute
+  AuthStudentRegisterRoute: typeof AuthStudentRegisterRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -56,6 +66,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth/student-register': {
+      id: '/auth/student-register'
+      path: '/auth/student-register'
+      fullPath: '/auth/student-register'
+      preLoaderRoute: typeof AuthStudentRegisterRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/auth/student-login': {
@@ -71,6 +88,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthStudentLoginRoute: AuthStudentLoginRoute,
+  AuthStudentRegisterRoute: AuthStudentRegisterRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
