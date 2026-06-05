@@ -21,6 +21,7 @@ import { Route as AuthenticatedAdminRouteRouteImport } from './routes/_authentic
 import { Route as AuthenticatedAdminWatchCountsRouteImport } from './routes/_authenticated/admin/watch-counts'
 import { Route as AuthenticatedAdminVideosRouteImport } from './routes/_authenticated/admin/videos'
 import { Route as AuthenticatedAdminStudentsRouteImport } from './routes/_authenticated/admin/students'
+import { Route as AuthenticatedAdminNotificationsRouteImport } from './routes/_authenticated/admin/notifications'
 import { Route as AuthenticatedAdminDashboardRouteImport } from './routes/_authenticated/admin/dashboard'
 import { Route as AuthenticatedAdminCoursesRouteImport } from './routes/_authenticated/admin/courses'
 
@@ -87,6 +88,12 @@ const AuthenticatedAdminStudentsRoute =
     path: '/students',
     getParentRoute: () => AuthenticatedAdminRouteRoute,
   } as any)
+const AuthenticatedAdminNotificationsRoute =
+  AuthenticatedAdminNotificationsRouteImport.update({
+    id: '/notifications',
+    path: '/notifications',
+    getParentRoute: () => AuthenticatedAdminRouteRoute,
+  } as any)
 const AuthenticatedAdminDashboardRoute =
   AuthenticatedAdminDashboardRouteImport.update({
     id: '/dashboard',
@@ -111,6 +118,7 @@ export interface FileRoutesByFullPath {
   '/auth/student-register': typeof AuthStudentRegisterRoute
   '/admin/courses': typeof AuthenticatedAdminCoursesRoute
   '/admin/dashboard': typeof AuthenticatedAdminDashboardRoute
+  '/admin/notifications': typeof AuthenticatedAdminNotificationsRoute
   '/admin/students': typeof AuthenticatedAdminStudentsRoute
   '/admin/videos': typeof AuthenticatedAdminVideosRoute
   '/admin/watch-counts': typeof AuthenticatedAdminWatchCountsRoute
@@ -126,6 +134,7 @@ export interface FileRoutesByTo {
   '/auth/student-register': typeof AuthStudentRegisterRoute
   '/admin/courses': typeof AuthenticatedAdminCoursesRoute
   '/admin/dashboard': typeof AuthenticatedAdminDashboardRoute
+  '/admin/notifications': typeof AuthenticatedAdminNotificationsRoute
   '/admin/students': typeof AuthenticatedAdminStudentsRoute
   '/admin/videos': typeof AuthenticatedAdminVideosRoute
   '/admin/watch-counts': typeof AuthenticatedAdminWatchCountsRoute
@@ -143,6 +152,7 @@ export interface FileRoutesById {
   '/auth/student-register': typeof AuthStudentRegisterRoute
   '/_authenticated/admin/courses': typeof AuthenticatedAdminCoursesRoute
   '/_authenticated/admin/dashboard': typeof AuthenticatedAdminDashboardRoute
+  '/_authenticated/admin/notifications': typeof AuthenticatedAdminNotificationsRoute
   '/_authenticated/admin/students': typeof AuthenticatedAdminStudentsRoute
   '/_authenticated/admin/videos': typeof AuthenticatedAdminVideosRoute
   '/_authenticated/admin/watch-counts': typeof AuthenticatedAdminWatchCountsRoute
@@ -160,6 +170,7 @@ export interface FileRouteTypes {
     | '/auth/student-register'
     | '/admin/courses'
     | '/admin/dashboard'
+    | '/admin/notifications'
     | '/admin/students'
     | '/admin/videos'
     | '/admin/watch-counts'
@@ -175,6 +186,7 @@ export interface FileRouteTypes {
     | '/auth/student-register'
     | '/admin/courses'
     | '/admin/dashboard'
+    | '/admin/notifications'
     | '/admin/students'
     | '/admin/videos'
     | '/admin/watch-counts'
@@ -191,6 +203,7 @@ export interface FileRouteTypes {
     | '/auth/student-register'
     | '/_authenticated/admin/courses'
     | '/_authenticated/admin/dashboard'
+    | '/_authenticated/admin/notifications'
     | '/_authenticated/admin/students'
     | '/_authenticated/admin/videos'
     | '/_authenticated/admin/watch-counts'
@@ -292,6 +305,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminStudentsRouteImport
       parentRoute: typeof AuthenticatedAdminRouteRoute
     }
+    '/_authenticated/admin/notifications': {
+      id: '/_authenticated/admin/notifications'
+      path: '/notifications'
+      fullPath: '/admin/notifications'
+      preLoaderRoute: typeof AuthenticatedAdminNotificationsRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
     '/_authenticated/admin/dashboard': {
       id: '/_authenticated/admin/dashboard'
       path: '/dashboard'
@@ -312,6 +332,7 @@ declare module '@tanstack/react-router' {
 interface AuthenticatedAdminRouteRouteChildren {
   AuthenticatedAdminCoursesRoute: typeof AuthenticatedAdminCoursesRoute
   AuthenticatedAdminDashboardRoute: typeof AuthenticatedAdminDashboardRoute
+  AuthenticatedAdminNotificationsRoute: typeof AuthenticatedAdminNotificationsRoute
   AuthenticatedAdminStudentsRoute: typeof AuthenticatedAdminStudentsRoute
   AuthenticatedAdminVideosRoute: typeof AuthenticatedAdminVideosRoute
   AuthenticatedAdminWatchCountsRoute: typeof AuthenticatedAdminWatchCountsRoute
@@ -321,6 +342,7 @@ const AuthenticatedAdminRouteRouteChildren: AuthenticatedAdminRouteRouteChildren
   {
     AuthenticatedAdminCoursesRoute: AuthenticatedAdminCoursesRoute,
     AuthenticatedAdminDashboardRoute: AuthenticatedAdminDashboardRoute,
+    AuthenticatedAdminNotificationsRoute: AuthenticatedAdminNotificationsRoute,
     AuthenticatedAdminStudentsRoute: AuthenticatedAdminStudentsRoute,
     AuthenticatedAdminVideosRoute: AuthenticatedAdminVideosRoute,
     AuthenticatedAdminWatchCountsRoute: AuthenticatedAdminWatchCountsRoute,
