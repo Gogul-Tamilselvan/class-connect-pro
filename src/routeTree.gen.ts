@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthStudentRegisterRouteImport } from './routes/auth/student-register'
 import { Route as AuthStudentLoginRouteImport } from './routes/auth/student-login'
+import { Route as AuthResetPasswordRouteImport } from './routes/auth/reset-password'
 import { Route as AuthForgotPasswordRouteImport } from './routes/auth/forgot-password'
 import { Route as AuthAdminLoginRouteImport } from './routes/auth/admin-login'
 
@@ -30,6 +31,11 @@ const AuthStudentLoginRoute = AuthStudentLoginRouteImport.update({
   path: '/auth/student-login',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthResetPasswordRoute = AuthResetPasswordRouteImport.update({
+  id: '/auth/reset-password',
+  path: '/auth/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthForgotPasswordRoute = AuthForgotPasswordRouteImport.update({
   id: '/auth/forgot-password',
   path: '/auth/forgot-password',
@@ -45,6 +51,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth/admin-login': typeof AuthAdminLoginRoute
   '/auth/forgot-password': typeof AuthForgotPasswordRoute
+  '/auth/reset-password': typeof AuthResetPasswordRoute
   '/auth/student-login': typeof AuthStudentLoginRoute
   '/auth/student-register': typeof AuthStudentRegisterRoute
 }
@@ -52,6 +59,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth/admin-login': typeof AuthAdminLoginRoute
   '/auth/forgot-password': typeof AuthForgotPasswordRoute
+  '/auth/reset-password': typeof AuthResetPasswordRoute
   '/auth/student-login': typeof AuthStudentLoginRoute
   '/auth/student-register': typeof AuthStudentRegisterRoute
 }
@@ -60,6 +68,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/auth/admin-login': typeof AuthAdminLoginRoute
   '/auth/forgot-password': typeof AuthForgotPasswordRoute
+  '/auth/reset-password': typeof AuthResetPasswordRoute
   '/auth/student-login': typeof AuthStudentLoginRoute
   '/auth/student-register': typeof AuthStudentRegisterRoute
 }
@@ -69,6 +78,7 @@ export interface FileRouteTypes {
     | '/'
     | '/auth/admin-login'
     | '/auth/forgot-password'
+    | '/auth/reset-password'
     | '/auth/student-login'
     | '/auth/student-register'
   fileRoutesByTo: FileRoutesByTo
@@ -76,6 +86,7 @@ export interface FileRouteTypes {
     | '/'
     | '/auth/admin-login'
     | '/auth/forgot-password'
+    | '/auth/reset-password'
     | '/auth/student-login'
     | '/auth/student-register'
   id:
@@ -83,6 +94,7 @@ export interface FileRouteTypes {
     | '/'
     | '/auth/admin-login'
     | '/auth/forgot-password'
+    | '/auth/reset-password'
     | '/auth/student-login'
     | '/auth/student-register'
   fileRoutesById: FileRoutesById
@@ -91,6 +103,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthAdminLoginRoute: typeof AuthAdminLoginRoute
   AuthForgotPasswordRoute: typeof AuthForgotPasswordRoute
+  AuthResetPasswordRoute: typeof AuthResetPasswordRoute
   AuthStudentLoginRoute: typeof AuthStudentLoginRoute
   AuthStudentRegisterRoute: typeof AuthStudentRegisterRoute
 }
@@ -118,6 +131,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthStudentLoginRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/auth/reset-password': {
+      id: '/auth/reset-password'
+      path: '/auth/reset-password'
+      fullPath: '/auth/reset-password'
+      preLoaderRoute: typeof AuthResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/auth/forgot-password': {
       id: '/auth/forgot-password'
       path: '/auth/forgot-password'
@@ -139,6 +159,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthAdminLoginRoute: AuthAdminLoginRoute,
   AuthForgotPasswordRoute: AuthForgotPasswordRoute,
+  AuthResetPasswordRoute: AuthResetPasswordRoute,
   AuthStudentLoginRoute: AuthStudentLoginRoute,
   AuthStudentRegisterRoute: AuthStudentRegisterRoute,
 }
