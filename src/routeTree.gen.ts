@@ -15,6 +15,7 @@ import { Route as AuthStudentRegisterRouteImport } from './routes/auth/student-r
 import { Route as AuthStudentLoginRouteImport } from './routes/auth/student-login'
 import { Route as AuthResetPasswordRouteImport } from './routes/auth/reset-password'
 import { Route as AuthForgotPasswordRouteImport } from './routes/auth/forgot-password'
+import { Route as AuthBootstrapAdminRouteImport } from './routes/auth/bootstrap-admin'
 import { Route as AuthAdminLoginRouteImport } from './routes/auth/admin-login'
 import { Route as AuthenticatedStudentRouteRouteImport } from './routes/_authenticated/student/route'
 import { Route as AuthenticatedAdminRouteRouteImport } from './routes/_authenticated/admin/route'
@@ -58,6 +59,11 @@ const AuthResetPasswordRoute = AuthResetPasswordRouteImport.update({
 const AuthForgotPasswordRoute = AuthForgotPasswordRouteImport.update({
   id: '/auth/forgot-password',
   path: '/auth/forgot-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthBootstrapAdminRoute = AuthBootstrapAdminRouteImport.update({
+  id: '/auth/bootstrap-admin',
+  path: '/auth/bootstrap-admin',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthAdminLoginRoute = AuthAdminLoginRouteImport.update({
@@ -154,6 +160,7 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AuthenticatedAdminRouteRouteWithChildren
   '/student': typeof AuthenticatedStudentRouteRouteWithChildren
   '/auth/admin-login': typeof AuthAdminLoginRoute
+  '/auth/bootstrap-admin': typeof AuthBootstrapAdminRoute
   '/auth/forgot-password': typeof AuthForgotPasswordRoute
   '/auth/reset-password': typeof AuthResetPasswordRoute
   '/auth/student-login': typeof AuthStudentLoginRoute
@@ -176,6 +183,7 @@ export interface FileRoutesByTo {
   '/admin': typeof AuthenticatedAdminRouteRouteWithChildren
   '/student': typeof AuthenticatedStudentRouteRouteWithChildren
   '/auth/admin-login': typeof AuthAdminLoginRoute
+  '/auth/bootstrap-admin': typeof AuthBootstrapAdminRoute
   '/auth/forgot-password': typeof AuthForgotPasswordRoute
   '/auth/reset-password': typeof AuthResetPasswordRoute
   '/auth/student-login': typeof AuthStudentLoginRoute
@@ -200,6 +208,7 @@ export interface FileRoutesById {
   '/_authenticated/admin': typeof AuthenticatedAdminRouteRouteWithChildren
   '/_authenticated/student': typeof AuthenticatedStudentRouteRouteWithChildren
   '/auth/admin-login': typeof AuthAdminLoginRoute
+  '/auth/bootstrap-admin': typeof AuthBootstrapAdminRoute
   '/auth/forgot-password': typeof AuthForgotPasswordRoute
   '/auth/reset-password': typeof AuthResetPasswordRoute
   '/auth/student-login': typeof AuthStudentLoginRoute
@@ -224,6 +233,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/student'
     | '/auth/admin-login'
+    | '/auth/bootstrap-admin'
     | '/auth/forgot-password'
     | '/auth/reset-password'
     | '/auth/student-login'
@@ -246,6 +256,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/student'
     | '/auth/admin-login'
+    | '/auth/bootstrap-admin'
     | '/auth/forgot-password'
     | '/auth/reset-password'
     | '/auth/student-login'
@@ -269,6 +280,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin'
     | '/_authenticated/student'
     | '/auth/admin-login'
+    | '/auth/bootstrap-admin'
     | '/auth/forgot-password'
     | '/auth/reset-password'
     | '/auth/student-login'
@@ -291,6 +303,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthAdminLoginRoute: typeof AuthAdminLoginRoute
+  AuthBootstrapAdminRoute: typeof AuthBootstrapAdminRoute
   AuthForgotPasswordRoute: typeof AuthForgotPasswordRoute
   AuthResetPasswordRoute: typeof AuthResetPasswordRoute
   AuthStudentLoginRoute: typeof AuthStudentLoginRoute
@@ -339,6 +352,13 @@ declare module '@tanstack/react-router' {
       path: '/auth/forgot-password'
       fullPath: '/auth/forgot-password'
       preLoaderRoute: typeof AuthForgotPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth/bootstrap-admin': {
+      id: '/auth/bootstrap-admin'
+      path: '/auth/bootstrap-admin'
+      fullPath: '/auth/bootstrap-admin'
+      preLoaderRoute: typeof AuthBootstrapAdminRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/auth/admin-login': {
@@ -529,6 +549,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthAdminLoginRoute: AuthAdminLoginRoute,
+  AuthBootstrapAdminRoute: AuthBootstrapAdminRoute,
   AuthForgotPasswordRoute: AuthForgotPasswordRoute,
   AuthResetPasswordRoute: AuthResetPasswordRoute,
   AuthStudentLoginRoute: AuthStudentLoginRoute,
@@ -537,3 +558,13 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}
