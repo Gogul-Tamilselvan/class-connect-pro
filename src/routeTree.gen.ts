@@ -20,6 +20,7 @@ import { Route as AuthenticatedStudentRouteRouteImport } from './routes/_authent
 import { Route as AuthenticatedAdminRouteRouteImport } from './routes/_authenticated/admin/route'
 import { Route as AuthenticatedStudentDashboardRouteImport } from './routes/_authenticated/student/dashboard'
 import { Route as AuthenticatedStudentClassesRouteImport } from './routes/_authenticated/student/classes'
+import { Route as AuthenticatedStudentCalendarRouteImport } from './routes/_authenticated/student/calendar'
 import { Route as AuthenticatedAdminWatchCountsRouteImport } from './routes/_authenticated/admin/watch-counts'
 import { Route as AuthenticatedAdminVideosRouteImport } from './routes/_authenticated/admin/videos'
 import { Route as AuthenticatedAdminStudentsRouteImport } from './routes/_authenticated/admin/students'
@@ -85,6 +86,12 @@ const AuthenticatedStudentClassesRoute =
     path: '/classes',
     getParentRoute: () => AuthenticatedStudentRouteRoute,
   } as any)
+const AuthenticatedStudentCalendarRoute =
+  AuthenticatedStudentCalendarRouteImport.update({
+    id: '/calendar',
+    path: '/calendar',
+    getParentRoute: () => AuthenticatedStudentRouteRoute,
+  } as any)
 const AuthenticatedAdminWatchCountsRoute =
   AuthenticatedAdminWatchCountsRouteImport.update({
     id: '/watch-counts',
@@ -143,6 +150,7 @@ export interface FileRoutesByFullPath {
   '/admin/students': typeof AuthenticatedAdminStudentsRoute
   '/admin/videos': typeof AuthenticatedAdminVideosRoute
   '/admin/watch-counts': typeof AuthenticatedAdminWatchCountsRoute
+  '/student/calendar': typeof AuthenticatedStudentCalendarRoute
   '/student/classes': typeof AuthenticatedStudentClassesRouteWithChildren
   '/student/dashboard': typeof AuthenticatedStudentDashboardRoute
   '/student/classes/$videoId': typeof AuthenticatedStudentClassesVideoIdRoute
@@ -162,6 +170,7 @@ export interface FileRoutesByTo {
   '/admin/students': typeof AuthenticatedAdminStudentsRoute
   '/admin/videos': typeof AuthenticatedAdminVideosRoute
   '/admin/watch-counts': typeof AuthenticatedAdminWatchCountsRoute
+  '/student/calendar': typeof AuthenticatedStudentCalendarRoute
   '/student/classes': typeof AuthenticatedStudentClassesRouteWithChildren
   '/student/dashboard': typeof AuthenticatedStudentDashboardRoute
   '/student/classes/$videoId': typeof AuthenticatedStudentClassesVideoIdRoute
@@ -183,6 +192,7 @@ export interface FileRoutesById {
   '/_authenticated/admin/students': typeof AuthenticatedAdminStudentsRoute
   '/_authenticated/admin/videos': typeof AuthenticatedAdminVideosRoute
   '/_authenticated/admin/watch-counts': typeof AuthenticatedAdminWatchCountsRoute
+  '/_authenticated/student/calendar': typeof AuthenticatedStudentCalendarRoute
   '/_authenticated/student/classes': typeof AuthenticatedStudentClassesRouteWithChildren
   '/_authenticated/student/dashboard': typeof AuthenticatedStudentDashboardRoute
   '/_authenticated/student/classes/$videoId': typeof AuthenticatedStudentClassesVideoIdRoute
@@ -204,6 +214,7 @@ export interface FileRouteTypes {
     | '/admin/students'
     | '/admin/videos'
     | '/admin/watch-counts'
+    | '/student/calendar'
     | '/student/classes'
     | '/student/dashboard'
     | '/student/classes/$videoId'
@@ -223,6 +234,7 @@ export interface FileRouteTypes {
     | '/admin/students'
     | '/admin/videos'
     | '/admin/watch-counts'
+    | '/student/calendar'
     | '/student/classes'
     | '/student/dashboard'
     | '/student/classes/$videoId'
@@ -243,6 +255,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/students'
     | '/_authenticated/admin/videos'
     | '/_authenticated/admin/watch-counts'
+    | '/_authenticated/student/calendar'
     | '/_authenticated/student/classes'
     | '/_authenticated/student/dashboard'
     | '/_authenticated/student/classes/$videoId'
@@ -337,6 +350,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedStudentClassesRouteImport
       parentRoute: typeof AuthenticatedStudentRouteRoute
     }
+    '/_authenticated/student/calendar': {
+      id: '/_authenticated/student/calendar'
+      path: '/calendar'
+      fullPath: '/student/calendar'
+      preLoaderRoute: typeof AuthenticatedStudentCalendarRouteImport
+      parentRoute: typeof AuthenticatedStudentRouteRoute
+    }
     '/_authenticated/admin/watch-counts': {
       id: '/_authenticated/admin/watch-counts'
       path: '/watch-counts'
@@ -429,12 +449,14 @@ const AuthenticatedStudentClassesRouteWithChildren =
   )
 
 interface AuthenticatedStudentRouteRouteChildren {
+  AuthenticatedStudentCalendarRoute: typeof AuthenticatedStudentCalendarRoute
   AuthenticatedStudentClassesRoute: typeof AuthenticatedStudentClassesRouteWithChildren
   AuthenticatedStudentDashboardRoute: typeof AuthenticatedStudentDashboardRoute
 }
 
 const AuthenticatedStudentRouteRouteChildren: AuthenticatedStudentRouteRouteChildren =
   {
+    AuthenticatedStudentCalendarRoute: AuthenticatedStudentCalendarRoute,
     AuthenticatedStudentClassesRoute:
       AuthenticatedStudentClassesRouteWithChildren,
     AuthenticatedStudentDashboardRoute: AuthenticatedStudentDashboardRoute,
