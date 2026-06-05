@@ -1,5 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
+import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 
 // Resolves a username OR student_id to the auth email so the client can sign in.
 export const resolveLoginEmail = createServerFn({ method: "POST" })
@@ -17,16 +18,15 @@ export const resolveLoginEmail = createServerFn({ method: "POST" })
     return { email: row.email, status: row.status };
   });
 
-// Returns role + approval status + profile for the current user
 export const getMe = createServerFn({ method: "GET" })
-  .middleware([(await import("@/integrations/supabase/auth-middleware")).requireSupabaseAuth])
+  .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
     const { supabase, userId } = context;
     const [{ data: profile }, { data: roles }] = await Promise.all([
       supabase.from("profiles").select("*").eq("id", userId).maybeSingle(),
       supabase.from("user_roles").select("role").eq("user_id", userId),
     ]);
-    const roleSet = (roles ?? []).map((r) => r.role);
+    const roleSet = (roles ?? []).map((r) => r.role as string);
     return {
       userId,
       profile,
