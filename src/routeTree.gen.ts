@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthStudentRegisterRouteImport } from './routes/auth/student-register'
 import { Route as AuthStudentLoginRouteImport } from './routes/auth/student-login'
+import { Route as AuthAdminLoginRouteImport } from './routes/auth/admin-login'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -28,33 +29,55 @@ const AuthStudentLoginRoute = AuthStudentLoginRouteImport.update({
   path: '/auth/student-login',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthAdminLoginRoute = AuthAdminLoginRouteImport.update({
+  id: '/auth/admin-login',
+  path: '/auth/admin-login',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/auth/admin-login': typeof AuthAdminLoginRoute
   '/auth/student-login': typeof AuthStudentLoginRoute
   '/auth/student-register': typeof AuthStudentRegisterRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/auth/admin-login': typeof AuthAdminLoginRoute
   '/auth/student-login': typeof AuthStudentLoginRoute
   '/auth/student-register': typeof AuthStudentRegisterRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/auth/admin-login': typeof AuthAdminLoginRoute
   '/auth/student-login': typeof AuthStudentLoginRoute
   '/auth/student-register': typeof AuthStudentRegisterRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/auth/student-login' | '/auth/student-register'
+  fullPaths:
+    | '/'
+    | '/auth/admin-login'
+    | '/auth/student-login'
+    | '/auth/student-register'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/auth/student-login' | '/auth/student-register'
-  id: '__root__' | '/' | '/auth/student-login' | '/auth/student-register'
+  to:
+    | '/'
+    | '/auth/admin-login'
+    | '/auth/student-login'
+    | '/auth/student-register'
+  id:
+    | '__root__'
+    | '/'
+    | '/auth/admin-login'
+    | '/auth/student-login'
+    | '/auth/student-register'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthAdminLoginRoute: typeof AuthAdminLoginRoute
   AuthStudentLoginRoute: typeof AuthStudentLoginRoute
   AuthStudentRegisterRoute: typeof AuthStudentRegisterRoute
 }
@@ -82,11 +105,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthStudentLoginRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/auth/admin-login': {
+      id: '/auth/admin-login'
+      path: '/auth/admin-login'
+      fullPath: '/auth/admin-login'
+      preLoaderRoute: typeof AuthAdminLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthAdminLoginRoute: AuthAdminLoginRoute,
   AuthStudentLoginRoute: AuthStudentLoginRoute,
   AuthStudentRegisterRoute: AuthStudentRegisterRoute,
 }
