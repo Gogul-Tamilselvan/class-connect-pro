@@ -10,7 +10,6 @@ export const Route = createFileRoute("/_authenticated/student")({
   loader: async ({ context }) => {
     const me = await context.queryClient.ensureQueryData(meQuery);
     if (!me.isStudent) throw redirect({ to: "/auth/student-login" });
-    if (me.profile?.status !== "approved") throw redirect({ to: "/auth/pending" as any });
     return me;
   },
   component: StudentLayout,
