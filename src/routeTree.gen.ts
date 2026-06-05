@@ -9,38 +9,316 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthStudentRegisterRouteImport } from './routes/auth/student-register'
+import { Route as AuthStudentLoginRouteImport } from './routes/auth/student-login'
+import { Route as AuthResetPasswordRouteImport } from './routes/auth/reset-password'
+import { Route as AuthForgotPasswordRouteImport } from './routes/auth/forgot-password'
+import { Route as AuthBootstrapAdminRouteImport } from './routes/auth/bootstrap-admin'
+import { Route as AuthAdminLoginRouteImport } from './routes/auth/admin-login'
+import { Route as AuthenticatedStudentRouteRouteImport } from './routes/_authenticated/student/route'
+import { Route as AuthenticatedAdminRouteRouteImport } from './routes/_authenticated/admin/route'
+import { Route as AuthenticatedStudentNotificationsRouteImport } from './routes/_authenticated/student/notifications'
+import { Route as AuthenticatedStudentDashboardRouteImport } from './routes/_authenticated/student/dashboard'
+import { Route as AuthenticatedStudentContactRouteImport } from './routes/_authenticated/student/contact'
+import { Route as AuthenticatedStudentClassesRouteImport } from './routes/_authenticated/student/classes'
+import { Route as AuthenticatedStudentCalendarRouteImport } from './routes/_authenticated/student/calendar'
+import { Route as AuthenticatedAdminWatchCountsRouteImport } from './routes/_authenticated/admin/watch-counts'
+import { Route as AuthenticatedAdminVideosRouteImport } from './routes/_authenticated/admin/videos'
+import { Route as AuthenticatedAdminStudentsRouteImport } from './routes/_authenticated/admin/students'
+import { Route as AuthenticatedAdminNotificationsRouteImport } from './routes/_authenticated/admin/notifications'
+import { Route as AuthenticatedAdminDashboardRouteImport } from './routes/_authenticated/admin/dashboard'
+import { Route as AuthenticatedAdminCoursesRouteImport } from './routes/_authenticated/admin/courses'
+import { Route as AuthenticatedStudentClassesVideoIdRouteImport } from './routes/_authenticated/student/classes.$videoId'
 
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthStudentRegisterRoute = AuthStudentRegisterRouteImport.update({
+  id: '/auth/student-register',
+  path: '/auth/student-register',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthStudentLoginRoute = AuthStudentLoginRouteImport.update({
+  id: '/auth/student-login',
+  path: '/auth/student-login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthResetPasswordRoute = AuthResetPasswordRouteImport.update({
+  id: '/auth/reset-password',
+  path: '/auth/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthForgotPasswordRoute = AuthForgotPasswordRouteImport.update({
+  id: '/auth/forgot-password',
+  path: '/auth/forgot-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthBootstrapAdminRoute = AuthBootstrapAdminRouteImport.update({
+  id: '/auth/bootstrap-admin',
+  path: '/auth/bootstrap-admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthAdminLoginRoute = AuthAdminLoginRouteImport.update({
+  id: '/auth/admin-login',
+  path: '/auth/admin-login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedStudentRouteRoute =
+  AuthenticatedStudentRouteRouteImport.update({
+    id: '/student',
+    path: '/student',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedAdminRouteRoute = AuthenticatedAdminRouteRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedStudentNotificationsRoute =
+  AuthenticatedStudentNotificationsRouteImport.update({
+    id: '/notifications',
+    path: '/notifications',
+    getParentRoute: () => AuthenticatedStudentRouteRoute,
+  } as any)
+const AuthenticatedStudentDashboardRoute =
+  AuthenticatedStudentDashboardRouteImport.update({
+    id: '/dashboard',
+    path: '/dashboard',
+    getParentRoute: () => AuthenticatedStudentRouteRoute,
+  } as any)
+const AuthenticatedStudentContactRoute =
+  AuthenticatedStudentContactRouteImport.update({
+    id: '/contact',
+    path: '/contact',
+    getParentRoute: () => AuthenticatedStudentRouteRoute,
+  } as any)
+const AuthenticatedStudentClassesRoute =
+  AuthenticatedStudentClassesRouteImport.update({
+    id: '/classes',
+    path: '/classes',
+    getParentRoute: () => AuthenticatedStudentRouteRoute,
+  } as any)
+const AuthenticatedStudentCalendarRoute =
+  AuthenticatedStudentCalendarRouteImport.update({
+    id: '/calendar',
+    path: '/calendar',
+    getParentRoute: () => AuthenticatedStudentRouteRoute,
+  } as any)
+const AuthenticatedAdminWatchCountsRoute =
+  AuthenticatedAdminWatchCountsRouteImport.update({
+    id: '/watch-counts',
+    path: '/watch-counts',
+    getParentRoute: () => AuthenticatedAdminRouteRoute,
+  } as any)
+const AuthenticatedAdminVideosRoute =
+  AuthenticatedAdminVideosRouteImport.update({
+    id: '/videos',
+    path: '/videos',
+    getParentRoute: () => AuthenticatedAdminRouteRoute,
+  } as any)
+const AuthenticatedAdminStudentsRoute =
+  AuthenticatedAdminStudentsRouteImport.update({
+    id: '/students',
+    path: '/students',
+    getParentRoute: () => AuthenticatedAdminRouteRoute,
+  } as any)
+const AuthenticatedAdminNotificationsRoute =
+  AuthenticatedAdminNotificationsRouteImport.update({
+    id: '/notifications',
+    path: '/notifications',
+    getParentRoute: () => AuthenticatedAdminRouteRoute,
+  } as any)
+const AuthenticatedAdminDashboardRoute =
+  AuthenticatedAdminDashboardRouteImport.update({
+    id: '/dashboard',
+    path: '/dashboard',
+    getParentRoute: () => AuthenticatedAdminRouteRoute,
+  } as any)
+const AuthenticatedAdminCoursesRoute =
+  AuthenticatedAdminCoursesRouteImport.update({
+    id: '/courses',
+    path: '/courses',
+    getParentRoute: () => AuthenticatedAdminRouteRoute,
+  } as any)
+const AuthenticatedStudentClassesVideoIdRoute =
+  AuthenticatedStudentClassesVideoIdRouteImport.update({
+    id: '/$videoId',
+    path: '/$videoId',
+    getParentRoute: () => AuthenticatedStudentClassesRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/admin': typeof AuthenticatedAdminRouteRouteWithChildren
+  '/student': typeof AuthenticatedStudentRouteRouteWithChildren
+  '/auth/admin-login': typeof AuthAdminLoginRoute
+  '/auth/bootstrap-admin': typeof AuthBootstrapAdminRoute
+  '/auth/forgot-password': typeof AuthForgotPasswordRoute
+  '/auth/reset-password': typeof AuthResetPasswordRoute
+  '/auth/student-login': typeof AuthStudentLoginRoute
+  '/auth/student-register': typeof AuthStudentRegisterRoute
+  '/admin/courses': typeof AuthenticatedAdminCoursesRoute
+  '/admin/dashboard': typeof AuthenticatedAdminDashboardRoute
+  '/admin/notifications': typeof AuthenticatedAdminNotificationsRoute
+  '/admin/students': typeof AuthenticatedAdminStudentsRoute
+  '/admin/videos': typeof AuthenticatedAdminVideosRoute
+  '/admin/watch-counts': typeof AuthenticatedAdminWatchCountsRoute
+  '/student/calendar': typeof AuthenticatedStudentCalendarRoute
+  '/student/classes': typeof AuthenticatedStudentClassesRouteWithChildren
+  '/student/contact': typeof AuthenticatedStudentContactRoute
+  '/student/dashboard': typeof AuthenticatedStudentDashboardRoute
+  '/student/notifications': typeof AuthenticatedStudentNotificationsRoute
+  '/student/classes/$videoId': typeof AuthenticatedStudentClassesVideoIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/admin': typeof AuthenticatedAdminRouteRouteWithChildren
+  '/student': typeof AuthenticatedStudentRouteRouteWithChildren
+  '/auth/admin-login': typeof AuthAdminLoginRoute
+  '/auth/bootstrap-admin': typeof AuthBootstrapAdminRoute
+  '/auth/forgot-password': typeof AuthForgotPasswordRoute
+  '/auth/reset-password': typeof AuthResetPasswordRoute
+  '/auth/student-login': typeof AuthStudentLoginRoute
+  '/auth/student-register': typeof AuthStudentRegisterRoute
+  '/admin/courses': typeof AuthenticatedAdminCoursesRoute
+  '/admin/dashboard': typeof AuthenticatedAdminDashboardRoute
+  '/admin/notifications': typeof AuthenticatedAdminNotificationsRoute
+  '/admin/students': typeof AuthenticatedAdminStudentsRoute
+  '/admin/videos': typeof AuthenticatedAdminVideosRoute
+  '/admin/watch-counts': typeof AuthenticatedAdminWatchCountsRoute
+  '/student/calendar': typeof AuthenticatedStudentCalendarRoute
+  '/student/classes': typeof AuthenticatedStudentClassesRouteWithChildren
+  '/student/contact': typeof AuthenticatedStudentContactRoute
+  '/student/dashboard': typeof AuthenticatedStudentDashboardRoute
+  '/student/notifications': typeof AuthenticatedStudentNotificationsRoute
+  '/student/classes/$videoId': typeof AuthenticatedStudentClassesVideoIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/_authenticated/admin': typeof AuthenticatedAdminRouteRouteWithChildren
+  '/_authenticated/student': typeof AuthenticatedStudentRouteRouteWithChildren
+  '/auth/admin-login': typeof AuthAdminLoginRoute
+  '/auth/bootstrap-admin': typeof AuthBootstrapAdminRoute
+  '/auth/forgot-password': typeof AuthForgotPasswordRoute
+  '/auth/reset-password': typeof AuthResetPasswordRoute
+  '/auth/student-login': typeof AuthStudentLoginRoute
+  '/auth/student-register': typeof AuthStudentRegisterRoute
+  '/_authenticated/admin/courses': typeof AuthenticatedAdminCoursesRoute
+  '/_authenticated/admin/dashboard': typeof AuthenticatedAdminDashboardRoute
+  '/_authenticated/admin/notifications': typeof AuthenticatedAdminNotificationsRoute
+  '/_authenticated/admin/students': typeof AuthenticatedAdminStudentsRoute
+  '/_authenticated/admin/videos': typeof AuthenticatedAdminVideosRoute
+  '/_authenticated/admin/watch-counts': typeof AuthenticatedAdminWatchCountsRoute
+  '/_authenticated/student/calendar': typeof AuthenticatedStudentCalendarRoute
+  '/_authenticated/student/classes': typeof AuthenticatedStudentClassesRouteWithChildren
+  '/_authenticated/student/contact': typeof AuthenticatedStudentContactRoute
+  '/_authenticated/student/dashboard': typeof AuthenticatedStudentDashboardRoute
+  '/_authenticated/student/notifications': typeof AuthenticatedStudentNotificationsRoute
+  '/_authenticated/student/classes/$videoId': typeof AuthenticatedStudentClassesVideoIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/admin'
+    | '/student'
+    | '/auth/admin-login'
+    | '/auth/bootstrap-admin'
+    | '/auth/forgot-password'
+    | '/auth/reset-password'
+    | '/auth/student-login'
+    | '/auth/student-register'
+    | '/admin/courses'
+    | '/admin/dashboard'
+    | '/admin/notifications'
+    | '/admin/students'
+    | '/admin/videos'
+    | '/admin/watch-counts'
+    | '/student/calendar'
+    | '/student/classes'
+    | '/student/contact'
+    | '/student/dashboard'
+    | '/student/notifications'
+    | '/student/classes/$videoId'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/admin'
+    | '/student'
+    | '/auth/admin-login'
+    | '/auth/bootstrap-admin'
+    | '/auth/forgot-password'
+    | '/auth/reset-password'
+    | '/auth/student-login'
+    | '/auth/student-register'
+    | '/admin/courses'
+    | '/admin/dashboard'
+    | '/admin/notifications'
+    | '/admin/students'
+    | '/admin/videos'
+    | '/admin/watch-counts'
+    | '/student/calendar'
+    | '/student/classes'
+    | '/student/contact'
+    | '/student/dashboard'
+    | '/student/notifications'
+    | '/student/classes/$videoId'
+  id:
+    | '__root__'
+    | '/'
+    | '/_authenticated'
+    | '/_authenticated/admin'
+    | '/_authenticated/student'
+    | '/auth/admin-login'
+    | '/auth/bootstrap-admin'
+    | '/auth/forgot-password'
+    | '/auth/reset-password'
+    | '/auth/student-login'
+    | '/auth/student-register'
+    | '/_authenticated/admin/courses'
+    | '/_authenticated/admin/dashboard'
+    | '/_authenticated/admin/notifications'
+    | '/_authenticated/admin/students'
+    | '/_authenticated/admin/videos'
+    | '/_authenticated/admin/watch-counts'
+    | '/_authenticated/student/calendar'
+    | '/_authenticated/student/classes'
+    | '/_authenticated/student/contact'
+    | '/_authenticated/student/dashboard'
+    | '/_authenticated/student/notifications'
+    | '/_authenticated/student/classes/$videoId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  AuthAdminLoginRoute: typeof AuthAdminLoginRoute
+  AuthBootstrapAdminRoute: typeof AuthBootstrapAdminRoute
+  AuthForgotPasswordRoute: typeof AuthForgotPasswordRoute
+  AuthResetPasswordRoute: typeof AuthResetPasswordRoute
+  AuthStudentLoginRoute: typeof AuthStudentLoginRoute
+  AuthStudentRegisterRoute: typeof AuthStudentRegisterRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -48,22 +326,235 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/auth/student-register': {
+      id: '/auth/student-register'
+      path: '/auth/student-register'
+      fullPath: '/auth/student-register'
+      preLoaderRoute: typeof AuthStudentRegisterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth/student-login': {
+      id: '/auth/student-login'
+      path: '/auth/student-login'
+      fullPath: '/auth/student-login'
+      preLoaderRoute: typeof AuthStudentLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth/reset-password': {
+      id: '/auth/reset-password'
+      path: '/auth/reset-password'
+      fullPath: '/auth/reset-password'
+      preLoaderRoute: typeof AuthResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth/forgot-password': {
+      id: '/auth/forgot-password'
+      path: '/auth/forgot-password'
+      fullPath: '/auth/forgot-password'
+      preLoaderRoute: typeof AuthForgotPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth/bootstrap-admin': {
+      id: '/auth/bootstrap-admin'
+      path: '/auth/bootstrap-admin'
+      fullPath: '/auth/bootstrap-admin'
+      preLoaderRoute: typeof AuthBootstrapAdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth/admin-login': {
+      id: '/auth/admin-login'
+      path: '/auth/admin-login'
+      fullPath: '/auth/admin-login'
+      preLoaderRoute: typeof AuthAdminLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/student': {
+      id: '/_authenticated/student'
+      path: '/student'
+      fullPath: '/student'
+      preLoaderRoute: typeof AuthenticatedStudentRouteRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/admin': {
+      id: '/_authenticated/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AuthenticatedAdminRouteRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/student/notifications': {
+      id: '/_authenticated/student/notifications'
+      path: '/notifications'
+      fullPath: '/student/notifications'
+      preLoaderRoute: typeof AuthenticatedStudentNotificationsRouteImport
+      parentRoute: typeof AuthenticatedStudentRouteRoute
+    }
+    '/_authenticated/student/dashboard': {
+      id: '/_authenticated/student/dashboard'
+      path: '/dashboard'
+      fullPath: '/student/dashboard'
+      preLoaderRoute: typeof AuthenticatedStudentDashboardRouteImport
+      parentRoute: typeof AuthenticatedStudentRouteRoute
+    }
+    '/_authenticated/student/contact': {
+      id: '/_authenticated/student/contact'
+      path: '/contact'
+      fullPath: '/student/contact'
+      preLoaderRoute: typeof AuthenticatedStudentContactRouteImport
+      parentRoute: typeof AuthenticatedStudentRouteRoute
+    }
+    '/_authenticated/student/classes': {
+      id: '/_authenticated/student/classes'
+      path: '/classes'
+      fullPath: '/student/classes'
+      preLoaderRoute: typeof AuthenticatedStudentClassesRouteImport
+      parentRoute: typeof AuthenticatedStudentRouteRoute
+    }
+    '/_authenticated/student/calendar': {
+      id: '/_authenticated/student/calendar'
+      path: '/calendar'
+      fullPath: '/student/calendar'
+      preLoaderRoute: typeof AuthenticatedStudentCalendarRouteImport
+      parentRoute: typeof AuthenticatedStudentRouteRoute
+    }
+    '/_authenticated/admin/watch-counts': {
+      id: '/_authenticated/admin/watch-counts'
+      path: '/watch-counts'
+      fullPath: '/admin/watch-counts'
+      preLoaderRoute: typeof AuthenticatedAdminWatchCountsRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
+    '/_authenticated/admin/videos': {
+      id: '/_authenticated/admin/videos'
+      path: '/videos'
+      fullPath: '/admin/videos'
+      preLoaderRoute: typeof AuthenticatedAdminVideosRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
+    '/_authenticated/admin/students': {
+      id: '/_authenticated/admin/students'
+      path: '/students'
+      fullPath: '/admin/students'
+      preLoaderRoute: typeof AuthenticatedAdminStudentsRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
+    '/_authenticated/admin/notifications': {
+      id: '/_authenticated/admin/notifications'
+      path: '/notifications'
+      fullPath: '/admin/notifications'
+      preLoaderRoute: typeof AuthenticatedAdminNotificationsRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
+    '/_authenticated/admin/dashboard': {
+      id: '/_authenticated/admin/dashboard'
+      path: '/dashboard'
+      fullPath: '/admin/dashboard'
+      preLoaderRoute: typeof AuthenticatedAdminDashboardRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
+    '/_authenticated/admin/courses': {
+      id: '/_authenticated/admin/courses'
+      path: '/courses'
+      fullPath: '/admin/courses'
+      preLoaderRoute: typeof AuthenticatedAdminCoursesRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
+    '/_authenticated/student/classes/$videoId': {
+      id: '/_authenticated/student/classes/$videoId'
+      path: '/$videoId'
+      fullPath: '/student/classes/$videoId'
+      preLoaderRoute: typeof AuthenticatedStudentClassesVideoIdRouteImport
+      parentRoute: typeof AuthenticatedStudentClassesRoute
+    }
   }
 }
 
+interface AuthenticatedAdminRouteRouteChildren {
+  AuthenticatedAdminCoursesRoute: typeof AuthenticatedAdminCoursesRoute
+  AuthenticatedAdminDashboardRoute: typeof AuthenticatedAdminDashboardRoute
+  AuthenticatedAdminNotificationsRoute: typeof AuthenticatedAdminNotificationsRoute
+  AuthenticatedAdminStudentsRoute: typeof AuthenticatedAdminStudentsRoute
+  AuthenticatedAdminVideosRoute: typeof AuthenticatedAdminVideosRoute
+  AuthenticatedAdminWatchCountsRoute: typeof AuthenticatedAdminWatchCountsRoute
+}
+
+const AuthenticatedAdminRouteRouteChildren: AuthenticatedAdminRouteRouteChildren =
+  {
+    AuthenticatedAdminCoursesRoute: AuthenticatedAdminCoursesRoute,
+    AuthenticatedAdminDashboardRoute: AuthenticatedAdminDashboardRoute,
+    AuthenticatedAdminNotificationsRoute: AuthenticatedAdminNotificationsRoute,
+    AuthenticatedAdminStudentsRoute: AuthenticatedAdminStudentsRoute,
+    AuthenticatedAdminVideosRoute: AuthenticatedAdminVideosRoute,
+    AuthenticatedAdminWatchCountsRoute: AuthenticatedAdminWatchCountsRoute,
+  }
+
+const AuthenticatedAdminRouteRouteWithChildren =
+  AuthenticatedAdminRouteRoute._addFileChildren(
+    AuthenticatedAdminRouteRouteChildren,
+  )
+
+interface AuthenticatedStudentClassesRouteChildren {
+  AuthenticatedStudentClassesVideoIdRoute: typeof AuthenticatedStudentClassesVideoIdRoute
+}
+
+const AuthenticatedStudentClassesRouteChildren: AuthenticatedStudentClassesRouteChildren =
+  {
+    AuthenticatedStudentClassesVideoIdRoute:
+      AuthenticatedStudentClassesVideoIdRoute,
+  }
+
+const AuthenticatedStudentClassesRouteWithChildren =
+  AuthenticatedStudentClassesRoute._addFileChildren(
+    AuthenticatedStudentClassesRouteChildren,
+  )
+
+interface AuthenticatedStudentRouteRouteChildren {
+  AuthenticatedStudentCalendarRoute: typeof AuthenticatedStudentCalendarRoute
+  AuthenticatedStudentClassesRoute: typeof AuthenticatedStudentClassesRouteWithChildren
+  AuthenticatedStudentContactRoute: typeof AuthenticatedStudentContactRoute
+  AuthenticatedStudentDashboardRoute: typeof AuthenticatedStudentDashboardRoute
+  AuthenticatedStudentNotificationsRoute: typeof AuthenticatedStudentNotificationsRoute
+}
+
+const AuthenticatedStudentRouteRouteChildren: AuthenticatedStudentRouteRouteChildren =
+  {
+    AuthenticatedStudentCalendarRoute: AuthenticatedStudentCalendarRoute,
+    AuthenticatedStudentClassesRoute:
+      AuthenticatedStudentClassesRouteWithChildren,
+    AuthenticatedStudentContactRoute: AuthenticatedStudentContactRoute,
+    AuthenticatedStudentDashboardRoute: AuthenticatedStudentDashboardRoute,
+    AuthenticatedStudentNotificationsRoute:
+      AuthenticatedStudentNotificationsRoute,
+  }
+
+const AuthenticatedStudentRouteRouteWithChildren =
+  AuthenticatedStudentRouteRoute._addFileChildren(
+    AuthenticatedStudentRouteRouteChildren,
+  )
+
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAdminRouteRoute: typeof AuthenticatedAdminRouteRouteWithChildren
+  AuthenticatedStudentRouteRoute: typeof AuthenticatedStudentRouteRouteWithChildren
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAdminRouteRoute: AuthenticatedAdminRouteRouteWithChildren,
+  AuthenticatedStudentRouteRoute: AuthenticatedStudentRouteRouteWithChildren,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  AuthAdminLoginRoute: AuthAdminLoginRoute,
+  AuthBootstrapAdminRoute: AuthBootstrapAdminRoute,
+  AuthForgotPasswordRoute: AuthForgotPasswordRoute,
+  AuthResetPasswordRoute: AuthResetPasswordRoute,
+  AuthStudentLoginRoute: AuthStudentLoginRoute,
+  AuthStudentRegisterRoute: AuthStudentRegisterRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
