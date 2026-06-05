@@ -149,8 +149,7 @@ export const listAssignedCourses = createServerFn({ method: "GET" })
       .eq("student_id", context.userId);
     // unique courses
     const map = new Map<string, { id: string; name: string }>();
-    for (const r of data ?? []) {
-      // @ts-expect-error joined
+    for (const r of (data ?? []) as Array<{ courses: { id: string; name: string } | null }>) {
       if (r.courses) map.set(r.courses.id, r.courses);
     }
     return Array.from(map.values());
