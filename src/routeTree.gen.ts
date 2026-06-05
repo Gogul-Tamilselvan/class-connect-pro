@@ -18,6 +18,7 @@ import { Route as AuthForgotPasswordRouteImport } from './routes/auth/forgot-pas
 import { Route as AuthAdminLoginRouteImport } from './routes/auth/admin-login'
 import { Route as AuthenticatedStudentRouteRouteImport } from './routes/_authenticated/student/route'
 import { Route as AuthenticatedAdminRouteRouteImport } from './routes/_authenticated/admin/route'
+import { Route as AuthenticatedStudentNotificationsRouteImport } from './routes/_authenticated/student/notifications'
 import { Route as AuthenticatedStudentDashboardRouteImport } from './routes/_authenticated/student/dashboard'
 import { Route as AuthenticatedStudentClassesRouteImport } from './routes/_authenticated/student/classes'
 import { Route as AuthenticatedStudentCalendarRouteImport } from './routes/_authenticated/student/calendar'
@@ -74,6 +75,12 @@ const AuthenticatedAdminRouteRoute = AuthenticatedAdminRouteRouteImport.update({
   path: '/admin',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedStudentNotificationsRoute =
+  AuthenticatedStudentNotificationsRouteImport.update({
+    id: '/notifications',
+    path: '/notifications',
+    getParentRoute: () => AuthenticatedStudentRouteRoute,
+  } as any)
 const AuthenticatedStudentDashboardRoute =
   AuthenticatedStudentDashboardRouteImport.update({
     id: '/dashboard',
@@ -153,6 +160,7 @@ export interface FileRoutesByFullPath {
   '/student/calendar': typeof AuthenticatedStudentCalendarRoute
   '/student/classes': typeof AuthenticatedStudentClassesRouteWithChildren
   '/student/dashboard': typeof AuthenticatedStudentDashboardRoute
+  '/student/notifications': typeof AuthenticatedStudentNotificationsRoute
   '/student/classes/$videoId': typeof AuthenticatedStudentClassesVideoIdRoute
 }
 export interface FileRoutesByTo {
@@ -173,6 +181,7 @@ export interface FileRoutesByTo {
   '/student/calendar': typeof AuthenticatedStudentCalendarRoute
   '/student/classes': typeof AuthenticatedStudentClassesRouteWithChildren
   '/student/dashboard': typeof AuthenticatedStudentDashboardRoute
+  '/student/notifications': typeof AuthenticatedStudentNotificationsRoute
   '/student/classes/$videoId': typeof AuthenticatedStudentClassesVideoIdRoute
 }
 export interface FileRoutesById {
@@ -195,6 +204,7 @@ export interface FileRoutesById {
   '/_authenticated/student/calendar': typeof AuthenticatedStudentCalendarRoute
   '/_authenticated/student/classes': typeof AuthenticatedStudentClassesRouteWithChildren
   '/_authenticated/student/dashboard': typeof AuthenticatedStudentDashboardRoute
+  '/_authenticated/student/notifications': typeof AuthenticatedStudentNotificationsRoute
   '/_authenticated/student/classes/$videoId': typeof AuthenticatedStudentClassesVideoIdRoute
 }
 export interface FileRouteTypes {
@@ -217,6 +227,7 @@ export interface FileRouteTypes {
     | '/student/calendar'
     | '/student/classes'
     | '/student/dashboard'
+    | '/student/notifications'
     | '/student/classes/$videoId'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -237,6 +248,7 @@ export interface FileRouteTypes {
     | '/student/calendar'
     | '/student/classes'
     | '/student/dashboard'
+    | '/student/notifications'
     | '/student/classes/$videoId'
   id:
     | '__root__'
@@ -258,6 +270,7 @@ export interface FileRouteTypes {
     | '/_authenticated/student/calendar'
     | '/_authenticated/student/classes'
     | '/_authenticated/student/dashboard'
+    | '/_authenticated/student/notifications'
     | '/_authenticated/student/classes/$videoId'
   fileRoutesById: FileRoutesById
 }
@@ -335,6 +348,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/admin'
       preLoaderRoute: typeof AuthenticatedAdminRouteRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/student/notifications': {
+      id: '/_authenticated/student/notifications'
+      path: '/notifications'
+      fullPath: '/student/notifications'
+      preLoaderRoute: typeof AuthenticatedStudentNotificationsRouteImport
+      parentRoute: typeof AuthenticatedStudentRouteRoute
     }
     '/_authenticated/student/dashboard': {
       id: '/_authenticated/student/dashboard'
@@ -452,6 +472,7 @@ interface AuthenticatedStudentRouteRouteChildren {
   AuthenticatedStudentCalendarRoute: typeof AuthenticatedStudentCalendarRoute
   AuthenticatedStudentClassesRoute: typeof AuthenticatedStudentClassesRouteWithChildren
   AuthenticatedStudentDashboardRoute: typeof AuthenticatedStudentDashboardRoute
+  AuthenticatedStudentNotificationsRoute: typeof AuthenticatedStudentNotificationsRoute
 }
 
 const AuthenticatedStudentRouteRouteChildren: AuthenticatedStudentRouteRouteChildren =
@@ -460,6 +481,8 @@ const AuthenticatedStudentRouteRouteChildren: AuthenticatedStudentRouteRouteChil
     AuthenticatedStudentClassesRoute:
       AuthenticatedStudentClassesRouteWithChildren,
     AuthenticatedStudentDashboardRoute: AuthenticatedStudentDashboardRoute,
+    AuthenticatedStudentNotificationsRoute:
+      AuthenticatedStudentNotificationsRoute,
   }
 
 const AuthenticatedStudentRouteRouteWithChildren =
