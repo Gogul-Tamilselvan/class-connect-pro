@@ -19,6 +19,7 @@ import { Route as AuthAdminLoginRouteImport } from './routes/auth/admin-login'
 import { Route as AuthenticatedStudentRouteRouteImport } from './routes/_authenticated/student/route'
 import { Route as AuthenticatedAdminRouteRouteImport } from './routes/_authenticated/admin/route'
 import { Route as AuthenticatedStudentDashboardRouteImport } from './routes/_authenticated/student/dashboard'
+import { Route as AuthenticatedStudentClassesRouteImport } from './routes/_authenticated/student/classes'
 import { Route as AuthenticatedAdminWatchCountsRouteImport } from './routes/_authenticated/admin/watch-counts'
 import { Route as AuthenticatedAdminVideosRouteImport } from './routes/_authenticated/admin/videos'
 import { Route as AuthenticatedAdminStudentsRouteImport } from './routes/_authenticated/admin/students'
@@ -77,6 +78,12 @@ const AuthenticatedStudentDashboardRoute =
     path: '/dashboard',
     getParentRoute: () => AuthenticatedStudentRouteRoute,
   } as any)
+const AuthenticatedStudentClassesRoute =
+  AuthenticatedStudentClassesRouteImport.update({
+    id: '/classes',
+    path: '/classes',
+    getParentRoute: () => AuthenticatedStudentRouteRoute,
+  } as any)
 const AuthenticatedAdminWatchCountsRoute =
   AuthenticatedAdminWatchCountsRouteImport.update({
     id: '/watch-counts',
@@ -129,6 +136,7 @@ export interface FileRoutesByFullPath {
   '/admin/students': typeof AuthenticatedAdminStudentsRoute
   '/admin/videos': typeof AuthenticatedAdminVideosRoute
   '/admin/watch-counts': typeof AuthenticatedAdminWatchCountsRoute
+  '/student/classes': typeof AuthenticatedStudentClassesRoute
   '/student/dashboard': typeof AuthenticatedStudentDashboardRoute
 }
 export interface FileRoutesByTo {
@@ -146,6 +154,7 @@ export interface FileRoutesByTo {
   '/admin/students': typeof AuthenticatedAdminStudentsRoute
   '/admin/videos': typeof AuthenticatedAdminVideosRoute
   '/admin/watch-counts': typeof AuthenticatedAdminWatchCountsRoute
+  '/student/classes': typeof AuthenticatedStudentClassesRoute
   '/student/dashboard': typeof AuthenticatedStudentDashboardRoute
 }
 export interface FileRoutesById {
@@ -165,6 +174,7 @@ export interface FileRoutesById {
   '/_authenticated/admin/students': typeof AuthenticatedAdminStudentsRoute
   '/_authenticated/admin/videos': typeof AuthenticatedAdminVideosRoute
   '/_authenticated/admin/watch-counts': typeof AuthenticatedAdminWatchCountsRoute
+  '/_authenticated/student/classes': typeof AuthenticatedStudentClassesRoute
   '/_authenticated/student/dashboard': typeof AuthenticatedStudentDashboardRoute
 }
 export interface FileRouteTypes {
@@ -184,6 +194,7 @@ export interface FileRouteTypes {
     | '/admin/students'
     | '/admin/videos'
     | '/admin/watch-counts'
+    | '/student/classes'
     | '/student/dashboard'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -201,6 +212,7 @@ export interface FileRouteTypes {
     | '/admin/students'
     | '/admin/videos'
     | '/admin/watch-counts'
+    | '/student/classes'
     | '/student/dashboard'
   id:
     | '__root__'
@@ -219,6 +231,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/students'
     | '/_authenticated/admin/videos'
     | '/_authenticated/admin/watch-counts'
+    | '/_authenticated/student/classes'
     | '/_authenticated/student/dashboard'
   fileRoutesById: FileRoutesById
 }
@@ -304,6 +317,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedStudentDashboardRouteImport
       parentRoute: typeof AuthenticatedStudentRouteRoute
     }
+    '/_authenticated/student/classes': {
+      id: '/_authenticated/student/classes'
+      path: '/classes'
+      fullPath: '/student/classes'
+      preLoaderRoute: typeof AuthenticatedStudentClassesRouteImport
+      parentRoute: typeof AuthenticatedStudentRouteRoute
+    }
     '/_authenticated/admin/watch-counts': {
       id: '/_authenticated/admin/watch-counts'
       path: '/watch-counts'
@@ -374,11 +394,13 @@ const AuthenticatedAdminRouteRouteWithChildren =
   )
 
 interface AuthenticatedStudentRouteRouteChildren {
+  AuthenticatedStudentClassesRoute: typeof AuthenticatedStudentClassesRoute
   AuthenticatedStudentDashboardRoute: typeof AuthenticatedStudentDashboardRoute
 }
 
 const AuthenticatedStudentRouteRouteChildren: AuthenticatedStudentRouteRouteChildren =
   {
+    AuthenticatedStudentClassesRoute: AuthenticatedStudentClassesRoute,
     AuthenticatedStudentDashboardRoute: AuthenticatedStudentDashboardRoute,
   }
 
