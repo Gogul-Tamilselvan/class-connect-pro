@@ -18,6 +18,19 @@ export const Route = createFileRoute("/_authenticated/student")({
 
 function StudentLayout() {
   const { data: me } = useSuspenseQuery(meQuery);
+  if (me.profile?.status !== "approved") {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-background p-6">
+        <div className="max-w-md rounded-2xl border border-border bg-card p-8 text-center shadow-sm">
+          <div className="mx-auto mb-4 inline-flex h-12 w-12 items-center justify-center rounded-full bg-warning-bg text-warning">⏳</div>
+          <h1 className="text-xl font-bold">Account pending approval</h1>
+          <p className="mt-2 text-sm text-muted-foreground">
+            Your registration is currently <strong>{me.profile?.status}</strong>. An admin will review your account shortly.
+          </p>
+        </div>
+      </div>
+    );
+  }
   return (
     <SidebarProvider>
       <div className="flex min-h-screen w-full bg-background">
